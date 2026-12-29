@@ -356,7 +356,7 @@ class TgClientManager(
 
     suspend fun getDownloadedPrefixSize(fileId: Int, offset: Long): Long {
         val res = send(TdApi.GetFileDownloadedPrefixSize(fileId, offset))
-        return res.count.toLong()
+        return res.size.toLong()
     }
 
     suspend fun requestDownloadRange(
